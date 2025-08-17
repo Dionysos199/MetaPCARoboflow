@@ -16,9 +16,6 @@ public class RoboflowObject : MonoBehaviour
     // Reference to the text UI component used for showing debug/class info.
     [SerializeField] private TMPro.TextMeshProUGUI debugText;
 
-    // Reference to the text GameObject (used to rotate it toward camera).
-    [SerializeField] private GameObject debugTextObject;
-
     // Time in seconds before this object hides itself again if not tracked.
     [SerializeField] private float autoDisableDuration = 2f;
 
@@ -85,7 +82,7 @@ public class RoboflowObject : MonoBehaviour
         this.gameObject.transform.position = position;
 
         // Rotate the debug text to face the camera
-        this.debugTextObject.transform.rotation = Quaternion.LookRotation(debugTextObject.transform.position - CameraPosition);
+        debugText.transform.rotation = Quaternion.LookRotation(debugText.transform.position - CameraPosition);
 
         // Show the object
         this.Enable();

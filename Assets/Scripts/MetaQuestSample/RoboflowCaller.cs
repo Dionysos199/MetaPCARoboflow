@@ -5,6 +5,7 @@ using System.Collections;
 using System;
 using System.Collections.Generic;
 using Meta.XR;
+using TMPro;
 
 /// <summary>
 /// Handles webcam streaming, sending frames to Roboflow,
@@ -46,7 +47,8 @@ public class RoboflowCaller : MonoBehaviour
     private Texture2D result; // Texture for resized images
     private const int targetWidth = 512; // Target width for resized images
     private const int targetHeight = 512; // Target height for resized images
-
+    [SerializeField] private string objectDetectionModel = "rubiks-cube-colors/1";
+    [SerializeField]RubiksDetectionOverlay overlay;
     private void Awake()
     {
         _mainCamera = Camera.main;
@@ -67,7 +69,8 @@ public class RoboflowCaller : MonoBehaviour
     private void Start()
     {
         // Initialize Roboflow client with local server URL
-        client = new RoboflowInferenceClient(APIKeys.RF_API_KEY, "http://192.168.0.220:9001");
+         client = new RoboflowInferenceClient(APIKeys.RF_API_KEY, "http://192.168.178.99:9001");
+
 
         // Build marker pool dynamically
         /*foreach (var prefab in _markerPrefabs)
@@ -206,9 +209,9 @@ public class RoboflowCaller : MonoBehaviour
 
             // Call Roboflow and wait for completion
             yield return StartCoroutine(client.InferObjectDetection(
-                new ObjectDetectionInferenceRequest("xraihack_bears-fndxs/2", image),
-                response => { OnResponse(response); isDone = true; },
-                error => { Debug.Log(error); isDone = true; }
+                new ObjectDetectionInferenceRequest(objectDetectionModel, image),
+                response => {OnResponse(response); isDone = true; },
+                error => { Debug.Log(error); debugText.text = error; isDone = true; }
             ));
 
             yield return new WaitUntil(() => isDone);
@@ -231,13 +234,17 @@ public class RoboflowCaller : MonoBehaviour
     /// <summary>
     /// Callback for successful inference response.
     /// </summary>
+    [SerializeField] TextMeshProUGUI debugText;
     private void OnResponse(ObjectDetectionInferenceResponse response)
     {
+        debugText.text = response.ToString();
         if (response.Predictions != null && response.Predictions.Count > 0)
         {
             foreach (var pred in response.Predictions)
+            {
                 Debug.Log($"Detected {pred.Class} at ({pred.X},{pred.Y}) confidence: {pred.Confidence}");
-
+                debugText.text = $"Detected {pred.Class} at ({pred.X},{pred.Y}) confidence: {pred.Confidence}";
+            }
             renderDetections(response.Predictions);
         }
         else
@@ -284,6 +291,7 @@ public class RoboflowCaller : MonoBehaviour
             if (prediction.Confidence < minConfidence)
             {
                 Debug.Log($"Detection {i} below threshold.");
+                debugText.text = $"Detection {i} below threshold.";
                 continue;
             }
 
