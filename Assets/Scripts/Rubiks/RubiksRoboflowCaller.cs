@@ -32,7 +32,7 @@ public class RubiksRoboflowCaller : MonoBehaviour
     [SerializeField] private RoboflowObject whiteMarkerPrefab;
 
     private Dictionary<string, RoboflowObject> markerPool = new(); // color → marker instance
-    private float minConfidence = 0.5f;
+    private float minConfidence = 0.4f;
 
     [Header("Debug Elements")]
     [SerializeField] private TextMeshProUGUI debugText;

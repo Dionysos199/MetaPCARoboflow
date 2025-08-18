@@ -1,5 +1,7 @@
 {
   "dependencies": {
+    "be.elab.tickcollection": "https://github.com/EloiStree/OpenUPM_TickCollection.git",
+    "be.eloistree.justrubikcube": "https://github.com/EloiStree/2019_05_03_JustRubikCube.git",
     "com.meta.xr.sdk.all": "77.0.0",
     "com.unity.2d.sprite": "1.0.0",
     "com.unity.ai.navigation": "2.0.8",

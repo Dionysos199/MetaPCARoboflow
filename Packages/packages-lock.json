@@ -1,5 +1,19 @@
 {
   "dependencies": {
+    "be.elab.tickcollection": {
+      "version": "https://github.com/EloiStree/OpenUPM_TickCollection.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "26f6e958675f21e40b87666dff8272742a5a6f25"
+    },
+    "be.eloistree.justrubikcube": {
+      "version": "https://github.com/EloiStree/2019_05_03_JustRubikCube.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "8eb188b448ebfc804b1b60d15382449972cfb7a1"
+    },
     "com.meta.xr.mrutilitykit": {
       "version": "77.0.0",
       "depth": 1,

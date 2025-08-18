@@ -19,7 +19,7 @@ public class FaceRotator : MonoBehaviour
         }
         else if (pressCount == 4) // 4th press: X axis 90
         {
-            StartCoroutine(Rotate(Vector3.right, 90f));
+            StartCoroutine(Rotate(Vector3.forward, 90f));
         }
         else if (pressCount == 5) // 5th press: X axis 180
         {
