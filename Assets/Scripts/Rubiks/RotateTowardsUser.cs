@@ -4,9 +4,21 @@ public class RotateTowardsUser : MonoBehaviour
 {
 
     [SerializeField] private GameObject CenterEyeAnchor;
-    private void OnEnable()
+    [SerializeField] bool inrealTime = false;
+    public void recenter()
     {
         transform.position = CenterEyeAnchor.transform.position + CenterEyeAnchor.transform.forward * 0.6f;
         transform.rotation = Quaternion.LookRotation(transform.position - CenterEyeAnchor.transform.position);
+    }
+    private void OnEnable()
+    {
+        recenter();
+    }
+    private void Update()
+    {
+        if (inrealTime)
+        {
+            transform.rotation = Quaternion.LookRotation(transform.position - CenterEyeAnchor.transform.position);
+        }
     }
 }

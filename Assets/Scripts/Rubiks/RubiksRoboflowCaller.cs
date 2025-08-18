@@ -47,6 +47,8 @@ public class RubiksRoboflowCaller : MonoBehaviour
     private const int targetHeight = 512;
     [SerializeField] private string objectDetectionModel = "rubiks-cube-colors/1";
 
+    [Header("Rubiks tracker")]
+    [SerializeField] RubiksTracker rubiksTracker;
     private void Awake()
     {
         _mainCamera = Camera.main;
@@ -57,12 +59,12 @@ public class RubiksRoboflowCaller : MonoBehaviour
         client = new RoboflowInferenceClient(APIKeys.RF_API_KEY, "http://192.168.0.246:9001");
 
         // Create the marker pool but disable them initially
-        CreateMarker("red", redMarkerPrefab);
-        CreateMarker("green", greenMarkerPrefab);
-        CreateMarker("blue", blueMarkerPrefab);
-        CreateMarker("yellow", yellowMarkerPrefab);
-        CreateMarker("orange", orangeMarkerPrefab);
-        CreateMarker("white", whiteMarkerPrefab);
+        CreateMarker("r", redMarkerPrefab);
+        CreateMarker("g", greenMarkerPrefab);
+        CreateMarker("b", blueMarkerPrefab);
+        CreateMarker("y", yellowMarkerPrefab);
+        CreateMarker("o", orangeMarkerPrefab);
+        CreateMarker("w", whiteMarkerPrefab);
 
         result = new Texture2D(targetWidth, targetHeight, TextureFormat.RGBA32, false);
         StartCoroutine(initCoroutine());
@@ -202,6 +204,7 @@ public class RubiksRoboflowCaller : MonoBehaviour
 
             debugText.text = response.ToString();
             renderDetections(response.Predictions);
+            rubiksTracker.ProcessPredictions(response.Predictions);
         }
         else
         {
@@ -238,8 +241,7 @@ public class RubiksRoboflowCaller : MonoBehaviour
             {
                 Debug.Log($"No prefab for class {pred.Class}");
                 continue;
-            }
-
+            }   
             // Convert center to pixel space
             float perX = pred.X / imageWidth;
             float perY = pred.Y / imageHeight;
@@ -249,14 +251,16 @@ public class RubiksRoboflowCaller : MonoBehaviour
                 webCamTextureManager.Eye,
                 new Vector2Int(Mathf.RoundToInt(centerPixel.x), Mathf.RoundToInt(centerPixel.y))
             );
+            debugText.text = "hey are we here"+ centerPixel;
+       
 
             if (!envRaycastManager.Raycast(centerRay, out var centerHit))
             {
-                debugHitPointText.text = "Nothing was hit";
+                debugText.text = "Nothing was hit";
                 continue;
             }
             else
-                debugHitPointText.text += centerHit.point.ToString();
+                debugText.text += centerHit.point.ToString();
             Vector3 markerWorldPos = centerHit.point;
             
             // Get scale from bounding box corners

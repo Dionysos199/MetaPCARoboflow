@@ -69,7 +69,7 @@ public class RoboflowCaller : MonoBehaviour
     private void Start()
     {
         // Initialize Roboflow client with local server URL
-         client = new RoboflowInferenceClient(APIKeys.RF_API_KEY, "http://192.168.178.99:9001");
+         client = new RoboflowInferenceClient(APIKeys.RF_API_KEY, "http://192.168.0.246:9001");
 
 
         // Build marker pool dynamically
